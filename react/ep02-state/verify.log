@@ -1,0 +1,43 @@
+# verify.log — Frameworks Explained: React #2, state with useState (ep04-react-state)
+# Generated 2026-11-26 18:23 UTC on the Gasine PC (Windows 11, Git Bash). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v24.11.0, npm 11.11.0
+
+## react-receipt/
+
+$ node -v
+v24.11.0
+[exit 0]
+
+$ npm -v
+11.11.0
+[exit 0]
+
+$ npm run build
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 19 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-nqMpL4T3.css    1.78 kB │ gzip:  0.81 kB
+dist/assets/index-CRcFGHPQ.js   219.92 kB │ gzip: 68.76 kB
+
+✓ built in 668ms
+[exit 0]
+
+$ timeout 10 npm run dev | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 dev
+> vite
+
+
+  VITE v8.4.0  ready in 1315 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+[exit 124]

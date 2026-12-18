@@ -1,0 +1,101 @@
+# verify.log — Frameworks Explained #3: React components, JSX and props (ep03)
+# Generated 2026-11-26 16:36 UTC on the Gasine PC (Windows 11, Git Bash). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v24.11.0, npm 11.11.0
+
+## react-receipt/
+
+$ node -v
+v24.11.0
+[exit 0]
+
+$ npm -v
+11.11.0
+[exit 0]
+
+$ npm run build
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 18 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.30 kB
+dist/assets/index-nqMpL4T3.css    1.78 kB │ gzip:  0.81 kB
+dist/assets/index-C_Z0KVOP.js   219.37 kB │ gzip: 68.60 kB
+
+✓ built in 603ms
+[exit 0]
+
+## react-receipt/ (more checks)
+
+$ ls src
+App.jsx
+LineItem.jsx
+Receipt.jsx
+assets
+index.css
+main.jsx
+[exit 0]
+
+$ grep -n 'id="root"' index.html
+10:    <div id="root"></div>
+[exit 0]
+
+
+## Earlier real runs (captured in the same session; the scaffold is not re-run because the folder exists)
+
+$ npm create vite@latest react-receipt -- --template react --no-interactive
+npm warn exec The following package was not found and will be installed: create-vite@9.4.0
+
+> npx
+> cva react-receipt --template react --no-interactive
+
+
+create-vite v9.4.0
+
+│
+◇  Scaffolding project in .../frameworks-explained/ep03-react-components-jsx-props/code/react-receipt...
+│
+└  Done. Now run:
+
+  cd react-receipt
+  npm install
+  npm run dev
+[exit 0]
+
+$ npm install
+added 25 packages, and audited 26 packages in 1m
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+[exit 0]
+
+## react-receipt/ (dev server and mistake check)
+
+$ timeout 10 npm run dev | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 dev
+> vite
+
+
+  VITE v8.4.0  ready in 649 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+[exit 124]
+
+$ esbuild render-mistake.jsx --bundle --platform=node --format=cjs --jsx=automatic --outfile=render-mistake.cjs && node render-mistake.cjs; rm -f render-mistake.cjs
+(esbuild 0.28.2 is installed in a scratch folder outside the project)
+React does not recognize the `shopName` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `shopname` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
+<receipt shopName="Seeker Cafe"></receipt>
+<h1>Seeker Cafe</h1>
+[exit 0]
+
+# NOT RUN: a live browser page at http://localhost:5173 (no GUI browser in the run environment). The dev server was started and its output is above; the browser scenes show the server render output as static HTML.
+# Housekeeping: node_modules/ and dist/ were removed from code/react-receipt after these runs. Reproduce with: npm install, then npm run build.

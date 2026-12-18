@@ -1,0 +1,81 @@
+# verify.log — Frameworks Explained, Episode 1
+# Generated 2026-11-21 11:52 UTC in the Pijuh Academy container. All output below is real.
+
+$ node -v
+v22.23.5
+
+$ npm -v
+10.9.9
+
+$ node library-vs-framework.js
+HELLO SEEKERS!
+framework: starting
+framework: rendering
+Cities: Nairobi, Lagos, Accra
+framework: done
+
+$ node simulate.js index-vanilla.html
+Page: index-vanilla.html
+after 3 adds   : [ ] Buy milk | [ ] Call mum | [ ] Pay rent  ->  3 left
+after Done #1  : [x] Buy milk | [ ] Call mum | [ ] Pay rent  ->  2 left
+after Delete #2: [x] Buy milk | [ ] Pay rent  ->  1 left
+after odd text : [x] Buy milk | [ ] Pay rent | [ ] <img src=x onerror="alert(1)">  ->  2 left
+img tags in list: 0
+
+$ node simulate.js index-component.html
+Page: index-component.html
+after 3 adds   : [ ] Buy milk | [ ] Call mum | [ ] Pay rent  ->  3 left
+after Done #1  : [x] Buy milk | [ ] Call mum | [ ] Pay rent  ->  2 left
+after Delete #2: [x] Buy milk | [ ] Pay rent  ->  1 left
+after odd text : [x] Buy milk | [ ] Pay rent | [ ] <img src=x onerror="alert(1)">  ->  2 left
+img tags in list: 0
+
+$ wc -l todo-vanilla.js mini-framework.js todo-component.js
+  39 todo-vanilla.js
+  23 mini-framework.js
+  40 todo-component.js
+ 102 total
+
+$ node snapshot.js index-component.html > browser-snapshot.html && cat browser-snapshot.html
+<html><head>
+    <style>
+      .done span { text-decoration: line-through; color: gray; }
+    </style>
+  </head>
+  <body>
+    <h1>My To-dos</h1>
+    <input id="new-todo" placeholder="What needs doing?">
+    <button data-action="add">Add</button>
+    <div id="app"><ul>
+    <li class="done">
+      <span>Buy milk</span>
+      <button data-action="toggle" data-id="1">Done</button>
+      <button data-action="remove" data-id="1">Delete</button>
+    </li>
+    <li class="">
+      <span>Call mum</span>
+      <button data-action="toggle" data-id="2">Done</button>
+      <button data-action="remove" data-id="2">Delete</button>
+    </li>
+    <li class="">
+      <span>Pay rent</span>
+      <button data-action="toggle" data-id="3">Done</button>
+      <button data-action="remove" data-id="3">Delete</button>
+    </li></ul>
+    <p id="count">2 left</p></div>
+    
+    
+  
+
+</body></html>
+
+$ npm ls jsdom
+ep01-what-is-a-framework@ /home/learner/pijuh-academy-code/frameworks-explained/ep01-what-is-a-framework
+`-- jsdom@31.0.1
+
+
+# Note: simulate.js, snapshot.js and solution/check.js use jsdom (a browser-like DOM for Node) to click the buttons.
+# The HTML pages also work as-is when opened in a modern browser (not run here: no GUI browser in this container).
+
+# Housekeeping: node_modules/, .next/ and dist/ were deleted after these runs to keep code/ small.
+# Reproduce with: npm install (in each folder that has a package.json), then the commands above.

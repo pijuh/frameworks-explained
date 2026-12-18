@@ -1,0 +1,31 @@
+<html><head>
+    <style>
+      .done span { text-decoration: line-through; color: gray; }
+    </style>
+  </head>
+  <body>
+    <h1>My To-dos</h1>
+    <input id="new-todo" placeholder="What needs doing?">
+    <button data-action="add">Add</button>
+    <div id="app"><ul>
+    <li class="done">
+      <span>Buy milk</span>
+      <button data-action="toggle" data-id="1">Done</button>
+      <button data-action="remove" data-id="1">Delete</button>
+    </li>
+    <li class="">
+      <span>Call mum</span>
+      <button data-action="toggle" data-id="2">Done</button>
+      <button data-action="remove" data-id="2">Delete</button>
+    </li>
+    <li class="">
+      <span>Pay rent</span>
+      <button data-action="toggle" data-id="3">Done</button>
+      <button data-action="remove" data-id="3">Delete</button>
+    </li></ul>
+    <p id="count">2 left</p></div>
+    
+    
+  
+
+</body></html>

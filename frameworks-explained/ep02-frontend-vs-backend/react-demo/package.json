@@ -1,0 +1,16 @@
+{
+  "name": "react-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild TodoList.jsx --jsx=automatic --format=esm --outfile=dist/TodoList.js",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "ep01-what-is-a-framework",
+  "private": true,
+  "scripts": {
+    "test": "node simulate.js index-vanilla.html && node simulate.js index-component.html"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

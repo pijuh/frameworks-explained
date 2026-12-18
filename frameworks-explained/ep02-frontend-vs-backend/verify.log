@@ -1,0 +1,263 @@
+# verify.log — Frameworks Explained, Episode 2
+# Generated 2026-11-21 11:51 UTC in the Pijuh Academy container. All output below is real.
+# Servers were started in the background; each server's own terminal output is printed after its part.
+
+$ node -v
+v22.23.5
+
+## Part 1 — tiny server with node:http (server.js)
+$ node server.js   (background)
+
+$ curl -s localhost:3000/
+{"message":"Hello, Seekers"}
+
+$ curl -s localhost:3000/todos
+[{"id":1,"text":"Learn what a framework is","done":true}]
+
+$ curl -i -s -X POST localhost:3000/todos -H 'Content-Type: application/json' -d '{"text":"Build a server"}'
+HTTP/1.1 201 Created
+Content-Type: application/json
+Date: Sat, 21 Nov 2026 11:51:29 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":2,"text":"Build a server","done":false}
+
+$ curl -s -X POST localhost:3000/todos -H 'Content-Type: application/json' -d '{}'
+{"error":"text is required"}
+
+$ curl -s localhost:3000/todos
+[{"id":1,"text":"Learn what a framework is","done":true},{"id":2,"text":"Build a server","done":false}]
+
+$ curl -s localhost:3000/nope
+{"error":"Not found"}
+--- server.js terminal output ---
+Listening on http://localhost:3000
+GET /
+GET /todos
+POST /todos
+POST /todos
+GET /todos
+GET /nope
+
+## Part 2 — same API with Express (express-app/)
+$ cd express-app && npm ls express
+express-app@ /home/learner/pijuh-academy-code/frameworks-explained/ep02-frontend-vs-backend/express-app
+`-- express@5.3.0
+
+$ find express-app -type f -not -path '*/node_modules/*' -not -name package-lock.json | sort
+express-app/app.js
+express-app/controllers/todosController.js
+express-app/models/todoModel.js
+express-app/package.json
+express-app/routes/todos.js
+
+$ cd express-app && node app.js   (background)
+
+$ curl -s localhost:3001/todos
+[{"id":1,"text":"Learn what a framework is","done":true}]
+
+$ curl -s -X POST localhost:3001/todos -H 'Content-Type: application/json' -d '{"text":"Compare with Express"}'
+{"id":2,"text":"Compare with Express","done":false}
+
+$ curl -s -X POST localhost:3001/todos -H 'Content-Type: application/json' -d '{}'
+{"error":"text is required"}
+--- app.js terminal output ---
+Express listening on http://localhost:3001
+
+## Part 3 — React component (react-demo/), compiled with esbuild and rendered to HTML in Node
+$ cd react-demo && npm ls react react-dom esbuild
+react-demo@ /home/learner/pijuh-academy-code/frameworks-explained/ep02-frontend-vs-backend/react-demo
++-- esbuild@0.28.2
++-- react-dom@19.3.1
+| `-- react@19.3.1 deduped
+`-- react@19.3.1
+
+$ cd react-demo && npm run build --silent
+
+  dist/TodoList.js  1.1kb
+
+⚡ Done in 4ms
+
+$ cd react-demo && node render.js
+<div><input value=""/><button>Add</button><ul><li class="done">Learn what a framework is <button>Done</button></li><li class="">Read a React component <button>Done</button></li><li class="">&lt;b&gt;not bold&lt;/b&gt; <button>Done</button></li></ul><p>2 left</p></div>
+
+## Part 4 — Next.js meta-framework (next-app/): scaffold + one page + one API route
+$ cd next-app && npm ls next
+next-app@0.1.0 /home/learner/pijuh-academy-code/frameworks-explained/ep02-frontend-vs-backend/next-app
+`-- next@16.4.6
+
+$ find next-app -type f -not -path '*/node_modules/*' -not -path '*/.next/*' -not -name package-lock.json | sort
+next-app/.gitignore
+next-app/AGENTS.md
+next-app/README.md
+next-app/app/api/todos/route.js
+next-app/app/favicon.ico
+next-app/app/globals.css
+next-app/app/layout.js
+next-app/app/page.js
+next-app/app/page.module.css
+next-app/app/todos/page.js
+next-app/jsconfig.json
+next-app/next.config.mjs
+next-app/package.json
+next-app/public/file.svg
+next-app/public/globe.svg
+next-app/public/next.svg
+next-app/public/vercel.svg
+next-app/public/window.svg
+
+$ cd next-app && npx next dev -p 3002   (background)
+
+$ curl -s localhost:3002/api/todos
+[{"id":1,"text":"Learn what a framework is","done":true}]
+
+$ curl -s localhost:3002/todos | grep -o '<main>.*</main>'
+<main><h1>My To-dos</h1><p>This page lives in app/todos/page.js</p></main>
+
+--- next dev terminal output (filtered to the key lines) ---
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3002
+✓ Ready in 331ms
+ GET /api/todos 200 in 89ms (next.js: 71ms, application-code: 18ms)
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+If you are offline or behind a proxy, self-host the font with next/font/local, or set HTTP_PROXY/HTTPS_PROXY so Next.js can reach fonts.googleapis.com.
+ GET /todos 200 in 329ms (next.js: 189ms, application-code: 141ms)
+
+# Note: next dev also printed warnings that Google Fonts (Geist) could not be downloaded (403 via this container's proxy).
+# Next fell back to a system font. Container network limit, not a code problem. Not shown on screen.
+
+## Part 6 — folder trees: scaffolds generated fresh in /tmp/scaf2 (only the trees are shown on screen; scaffolds not shipped)
+## (create-next-app output above in Part 4 is the same scaffold, copied into code/next-app with two files added)
+$ npm create vite@latest react-vite -- --template react --no-interactive
+> npx
+> cva react-vite --template react --no-interactive
+create-vite v9.3.4
+|
+o  Scaffolding project in /tmp/scaf2/react-vite...
+|
+—  Done. Now run:
+  cd react-vite
+  npm install
+  npm run dev
+
+$ find react-vite -type f | sort
+react-vite/.gitignore
+react-vite/.oxlintrc.json
+react-vite/README.md
+react-vite/index.html
+react-vite/package.json
+react-vite/public/favicon.svg
+react-vite/public/icons.svg
+react-vite/src/App.css
+react-vite/src/App.jsx
+react-vite/src/assets/hero.png
+react-vite/src/assets/react.svg
+react-vite/src/assets/vite.svg
+react-vite/src/index.css
+react-vite/src/main.jsx
+react-vite/vite.config.js
+
+$ npx --yes create-next-app@latest next-app --js --app --no-tailwind --no-eslint --no-src-dir --import-alias '@/*' --skip-install --use-npm --yes
+Creating a new Next.js app in /tmp/scaf2/next-app.
+Using npm.
+Initializing project with template: app 
+Initialized a git repository.
+Success! Created next-app at /tmp/scaf2/next-app
+
+$ find next-app -type f -not -path '*/.git/*' | sort
+next-app/.gitignore
+next-app/AGENTS.md
+next-app/README.md
+next-app/app/favicon.ico
+next-app/app/globals.css
+next-app/app/layout.js
+next-app/app/page.js
+next-app/app/page.module.css
+next-app/jsconfig.json
+next-app/next.config.mjs
+next-app/package.json
+next-app/public/file.svg
+next-app/public/globe.svg
+next-app/public/next.svg
+next-app/public/vercel.svg
+next-app/public/window.svg
+
+$ grep '"next"' next-app/package.json
+    "next": "16.4.6",
+
+$ npx --yes @nestjs/cli@latest new nest-app --skip-install --skip-git --package-manager npm | grep -E 'CREATE|Successfully'
+CREATE nest-app/.gitattributes (19 bytes)
+CREATE nest-app/.oxlintrc.json (206 bytes)
+CREATE nest-app/.prettierrc (52 bytes)
+CREATE nest-app/AGENTS.md (5894 bytes)
+CREATE nest-app/CLAUDE.md (11 bytes)
+CREATE nest-app/README.md (7457 bytes)
+CREATE nest-app/nest-cli.json (171 bytes)
+CREATE nest-app/tsconfig.build.json (170 bytes)
+CREATE nest-app/tsconfig.json (601 bytes)
+CREATE nest-app/vitest.config.e2e.ts (202 bytes)
+CREATE nest-app/vitest.config.ts (349 bytes)
+CREATE nest-app/package.json (1445 bytes)
+CREATE nest-app/src/app.controller.ts (277 bytes)
+CREATE nest-app/src/app.module.ts (833 bytes)
+CREATE nest-app/src/app.service.ts (142 bytes)
+CREATE nest-app/src/main.ts (298 bytes)
+CREATE nest-app/src/app.controller.spec.ts (623 bytes)
+CREATE nest-app/test/app.e2e-spec.ts (731 bytes)
+
+$ find nest-app -type f | sort
+nest-app/.gitattributes
+nest-app/.oxlintrc.json
+nest-app/.prettierrc
+nest-app/AGENTS.md
+nest-app/CLAUDE.md
+nest-app/README.md
+nest-app/nest-cli.json
+nest-app/package.json
+nest-app/src/app.controller.spec.ts
+nest-app/src/app.controller.ts
+nest-app/src/app.module.ts
+nest-app/src/app.service.ts
+nest-app/src/main.ts
+nest-app/test/app.e2e-spec.ts
+nest-app/tsconfig.build.json
+nest-app/tsconfig.json
+nest-app/vitest.config.e2e.ts
+nest-app/vitest.config.ts
+
+$ grep '"@nestjs/core"' nest-app/package.json
+    "@nestjs/core": "^12.0.1",
+
+$ django-admin --version
+6.1.3
+
+$ django-admin startproject mysite
+
+$ cd mysite && python manage.py startapp todos
+
+$ find mysite -type f -not -name '*.pyc' | sort
+mysite/manage.py
+mysite/mysite/__init__.py
+mysite/mysite/asgi.py
+mysite/mysite/settings.py
+mysite/mysite/urls.py
+mysite/mysite/wsgi.py
+mysite/todos/__init__.py
+mysite/todos/admin.py
+mysite/todos/apps.py
+mysite/todos/migrations/__init__.py
+mysite/todos/models.py
+mysite/todos/tests.py
+mysite/todos/views.py
+
+$ gem install rails --no-document 2>&1 | head -2
+ERROR:  While executing gem ... (Gem::Net::HTTPClientException)
+    403 "Forbidden" (Gem::Net::HTTPClientException)
+
+# Rails: NOT RUN. 'gem install rails' is blocked (403) by this container's network proxy, so 'rails new' could not run.
+# The Rails scene shows only its long-standing core folders (app/models, app/controllers, app/views, config/routes.rb), not command output.
+
+# Housekeeping: node_modules/, .next/ and dist/ were deleted after these runs to keep code/ small.
+# Reproduce with: npm install (in each folder that has a package.json), then the commands above.

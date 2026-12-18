@@ -1,0 +1,100 @@
+[
+ {
+  "course": "Frameworks Explained",
+  "n": 1,
+  "slug": "frameworks-explained",
+  "path": "frameworks-explained/ep01-what-is-a-framework",
+  "live": "2026-12-07T08:00:00"
+ },
+ {
+  "course": "Frameworks Explained",
+  "n": 2,
+  "slug": "frameworks-explained",
+  "path": "frameworks-explained/ep02-frontend-vs-backend",
+  "live": "2026-12-09T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 1,
+  "slug": "react",
+  "path": "react/ep01-components-jsx-props",
+  "live": "2026-12-11T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 2,
+  "slug": "react",
+  "path": "react/ep02-state",
+  "live": "2026-12-14T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 3,
+  "slug": "react",
+  "path": "react/ep03-events-forms",
+  "live": "2026-12-16T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 4,
+  "slug": "react",
+  "path": "react/ep04-lists-keys",
+  "live": "2026-12-18T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 5,
+  "slug": "react",
+  "path": "react/ep05-useeffect-fetch",
+  "live": "2026-12-21T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 6,
+  "slug": "react",
+  "path": "react/ep06-lifting-state",
+  "live": "2026-12-23T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 7,
+  "slug": "react",
+  "path": "react/ep07-custom-hooks",
+  "live": "2026-12-25T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 8,
+  "slug": "react",
+  "path": "react/ep08-context",
+  "live": "2026-12-28T12:00:00"
+ },
+ {
+  "course": "React",
+  "n": 9,
+  "slug": "react",
+  "path": "react/ep09-router",
+  "live": "2026-12-30T12:00:00"
+ },
+ {
+  "course": "React",
+  "n": 10,
+  "slug": "react",
+  "path": "react/ep10-tailwind",
+  "live": "2027-01-01T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 11,
+  "slug": "react",
+  "path": "react/ep11-testing-vitest",
+  "live": "2027-01-04T04:00:00"
+ },
+ {
+  "course": "React",
+  "n": 12,
+  "slug": "react",
+  "path": "react/ep12-build-deploy",
+  "live": "2027-01-06T04:00:00"
+ }
+]
