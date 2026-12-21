@@ -26,7 +26,7 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | React #2 | State with useState | Mon 14 Dec 2026, 04:00 | [watch](https://www.youtube.com/watch?v=zGUZ-Y-ZOiw) | [open](https://academy.pijuh.com/courses/react/episode/2) | [react/ep02-state](react/ep02-state/) |
 | React #3 | Events and Forms | Wed 16 Dec 2026, 04:00 | [watch](https://www.youtube.com/watch?v=R23BXJZxt_s) | [open](https://academy.pijuh.com/courses/react/episode/3) | [react/ep03-events-forms](react/ep03-events-forms/) |
 | React #4 | Lists, Keys and Conditional Rendering | Fri 18 Dec 2026, 04:00 | [watch](https://www.youtube.com/watch?v=-ko7eEinI6Q) | [open](https://academy.pijuh.com/courses/react/episode/4) | [react/ep04-lists-keys](react/ep04-lists-keys/) |
-| React #5 | useEffect and Fetching Data | Mon 21 Dec 2026, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/5) | added 21 Dec |
+| React #5 | useEffect and Fetching Data | Mon 21 Dec 2026, 04:00 | [watch](https://www.youtube.com/watch?v=skNy_UhvEsI) | [open](https://academy.pijuh.com/courses/react/episode/5) | [react/ep05-useeffect-fetch](react/ep05-useeffect-fetch/) |
 | React #6 | Lifting State and Composition | Wed 23 Dec 2026, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/6) | added 23 Dec |
 | React #7 | Custom Hooks | Fri 25 Dec 2026, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/7) | added 25 Dec |
 | React #8 | Context | Mon 28 Dec 2026, 12:00 | at 12:00 | [open](https://academy.pijuh.com/courses/react/episode/8) | added 28 Dec |

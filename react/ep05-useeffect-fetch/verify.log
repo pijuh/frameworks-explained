@@ -1,0 +1,39 @@
+# verify.log — Frameworks Explained: React #5, useEffect and fetching data (ep07-react-useeffect-fetch)
+# Generated 2026-12-02 20:43 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+## react-receipt/
+
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 21 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-nqMpL4T3.css    1.78 kB │ gzip:  0.81 kB
+dist/assets/index-CtNgd_Pn.js   221.62 kB │ gzip: 69.32 kB
+
+✓ built in 120ms
+[exit 0]
+
+$ timeout 8 npm run dev | sed 's/\x1b\[[0-9;]*m//g'; exit 0
+
+> react-receipt@0.0.0 dev
+> vite
+
+
+  VITE v8.4.0  ready in 158 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+[exit 0]
+
+$ rm -rf dist && echo "dist removed (node_modules kept out of the PC copy)"
+dist removed (node_modules kept out of the PC copy)
+[exit 0]
