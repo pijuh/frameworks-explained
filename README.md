@@ -28,12 +28,12 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | React #4 | Lists, Keys and Conditional Rendering | Fri 18 Dec 2026, 04:00 | [watch](https://www.youtube.com/watch?v=-ko7eEinI6Q) | [open](https://academy.pijuh.com/courses/react/episode/4) | [react/ep04-lists-keys](react/ep04-lists-keys/) |
 | React #5 | useEffect and Fetching Data | Mon 21 Dec 2026, 04:00 | [watch](https://www.youtube.com/watch?v=skNy_UhvEsI) | [open](https://academy.pijuh.com/courses/react/episode/5) | [react/ep05-useeffect-fetch](react/ep05-useeffect-fetch/) |
 | React #6 | Lifting State and Composition | Wed 23 Dec 2026, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/6) | added 23 Dec |
-| React #7 | Custom Hooks | Fri 25 Dec 2026, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/7) | added 25 Dec |
-| React #8 | Context | Mon 28 Dec 2026, 12:00 | at 12:00 | [open](https://academy.pijuh.com/courses/react/episode/8) | added 28 Dec |
-| React #9 | Routing with React Router | Wed 30 Dec 2026, 12:00 | at 12:00 | [open](https://academy.pijuh.com/courses/react/episode/9) | added 30 Dec |
-| React #10 | Styling with Tailwind | Fri 01 Jan 2027, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/10) | added 01 Jan |
-| React #11 | Testing Basics with Vitest | Mon 04 Jan 2027, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/11) | added 04 Jan |
-| React #12 | Build and Deploy a Small App | Wed 06 Jan 2027, 04:00 | at 04:00 | [open](https://academy.pijuh.com/courses/react/episode/12) | added 06 Jan |
+| React #7 | Custom Hooks | Wed 23 Dec 2026, 10:00 | at 10:00 | [open](https://academy.pijuh.com/courses/react/episode/7) | added 23 Dec |
+| React #8 | Context | Wed 23 Dec 2026, 15:00 | at 15:00 | [open](https://academy.pijuh.com/courses/react/episode/8) | added 23 Dec |
+| React #9 | Routing with React Router | Wed 23 Dec 2026, 21:00 | at 21:00 | [open](https://academy.pijuh.com/courses/react/episode/9) | added 23 Dec |
+| React #10 | Styling with Tailwind | Thu 24 Dec 2026, 01:30 | at 01:30 | [open](https://academy.pijuh.com/courses/react/episode/10) | added 24 Dec |
+| React #11 | Testing Basics with Vitest | Thu 24 Dec 2026, 10:00 | at 10:00 | [open](https://academy.pijuh.com/courses/react/episode/11) | added 24 Dec |
+| React #12 | Build and Deploy a Small App | Thu 24 Dec 2026, 13:30 | at 13:30 | [open](https://academy.pijuh.com/courses/react/episode/12) | added 24 Dec |
 
 ## Your turn challenges
 
