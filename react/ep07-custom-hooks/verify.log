@@ -1,0 +1,35 @@
+# verify.log — Frameworks Explained: React #7, custom hooks (ep09-react-custom-hooks)
+# Generated 2026-12-02 20:49 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+## react-receipt/
+
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-BV7Hyj-n.css    1.87 kB │ gzip:  0.83 kB
+dist/assets/index-CuhDxCkR.js   222.43 kB │ gzip: 69.63 kB
+
+✓ built in 179ms
+[exit 0]
+
+$ npm run lint 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 lint
+> oxlint
+
+mistake-conditional-hook.jsx:8:26: error react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render. help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+[exit 1]
+
+$ rm -rf dist && echo "dist removed"
+dist removed
+[exit 0]
