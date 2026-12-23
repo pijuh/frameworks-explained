@@ -1,0 +1,36 @@
+# verify.log — Frameworks Explained: React #8, context (ep10-react-context)
+# Generated 2026-12-02 21:13 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+## react-receipt/
+
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-BV7Hyj-n.css    1.87 kB │ gzip:  0.83 kB
+dist/assets/index-BFBa4lhZ.js   222.67 kB │ gzip: 69.71 kB
+
+✓ built in 252ms
+[exit 0]
+
+$ npm run lint 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 lint
+> oxlint
+
+solution/CurrencyContext.jsx:10:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+src/OrderContext.jsx:27:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+[exit 0]
+
+$ rm -rf dist && echo "dist removed"
+dist removed
+[exit 0]
