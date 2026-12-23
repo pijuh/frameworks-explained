@@ -30,7 +30,7 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | React #6 | Lifting State and Composition | Wed 23 Dec 2026, 04:00 | [watch](https://www.youtube.com/watch?v=BSqTkIJynf4) | [open](https://academy.pijuh.com/courses/react/episode/6) | [react/ep06-lifting-state](react/ep06-lifting-state/) |
 | React #7 | Custom Hooks | Wed 23 Dec 2026, 10:00 | [watch](https://www.youtube.com/watch?v=_PyzxgFYeV0) | [open](https://academy.pijuh.com/courses/react/episode/7) | [react/ep07-custom-hooks](react/ep07-custom-hooks/) |
 | React #8 | Context | Wed 23 Dec 2026, 15:00 | [watch](https://www.youtube.com/watch?v=B8Xfje_x4MA) | [open](https://academy.pijuh.com/courses/react/episode/8) | [react/ep08-context](react/ep08-context/) |
-| React #9 | Routing with React Router | Wed 23 Dec 2026, 21:00 | at 21:00 | [open](https://academy.pijuh.com/courses/react/episode/9) | added 23 Dec |
+| React #9 | Routing with React Router | Wed 23 Dec 2026, 21:00 | [watch](https://www.youtube.com/watch?v=vsfcqiapcbc) | [open](https://academy.pijuh.com/courses/react/episode/9) | [react/ep09-router](react/ep09-router/) |
 | React #10 | Styling with Tailwind | Thu 24 Dec 2026, 01:30 | at 01:30 | [open](https://academy.pijuh.com/courses/react/episode/10) | added 24 Dec |
 | React #11 | Testing Basics with Vitest | Thu 24 Dec 2026, 10:00 | at 10:00 | [open](https://academy.pijuh.com/courses/react/episode/11) | added 24 Dec |
 | React #12 | Build and Deploy a Small App | Thu 24 Dec 2026, 13:30 | at 13:30 | [open](https://academy.pijuh.com/courses/react/episode/12) | added 24 Dec |

@@ -1,0 +1,46 @@
+# verify.log — Frameworks Explained: React #9, routing with React Router (ep11-react-router)
+# Generated 2026-12-02 21:17 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+## react-receipt/
+
+$ npm install react-router 2>&1 | tail -1; npm ls react-router | tail -1
+found 0 vulnerabilities
+[exit 0]
+
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 109 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-kQAhqns1.css    1.94 kB │ gzip:  0.86 kB
+dist/assets/index-DPQIiTpU.js   261.39 kB │ gzip: 83.03 kB
+
+✓ built in 259ms
+[exit 0]
+
+$ npm run lint 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 lint
+> oxlint
+
+src/OrderContext.jsx:27:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+[exit 0]
+
+$ rm -rf dist && echo "dist removed"
+dist removed
+[exit 0]
+
+
+## react-receipt/ (re-check 2026-12-10, week-4 agent: the version line above printed only the npm summary)
+
+$ npm ls react-router | tail -1
+`-- react-router@8.5.3
+[exit 0]
