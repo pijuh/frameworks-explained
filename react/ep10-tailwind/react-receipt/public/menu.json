@@ -1,0 +1,6 @@
+[
+  { "id": 1, "label": "Chai", "amount": 350 },
+  { "id": 2, "label": "Mandazi", "amount": 120 },
+  { "id": 3, "label": "Samosa", "amount": 80 },
+  { "id": 4, "label": "Chapati", "amount": 60 }
+]

@@ -1,0 +1,60 @@
+# verify.log — Frameworks Explained: React #10, styling with Tailwind (ep12-react-tailwind)
+# Generated 2026-12-02 21:20 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+## react-receipt/
+
+$ npm install tailwindcss @tailwindcss/vite 2>&1 | tail -1; npm ls tailwindcss @tailwindcss/vite | tail -3
+found 0 vulnerabilities
+│ └── tailwindcss@4.3.5 deduped
+└── tailwindcss@4.3.5
+[exit 0]
+
+$ npm run build 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 109 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.46 kB │ gzip:  0.29 kB
+dist/assets/index-e0YALj9i.css   10.63 kB │ gzip:  2.80 kB
+dist/assets/index-CpbKleUU.js   261.96 kB │ gzip: 83.27 kB
+
+✓ built in 366ms
+[exit 0]
+
+# The compiled CSS from the build is kept as compiled-tailwind.css, so the video's browser scenes can show the real styles.
+$ cp dist/assets/*.css compiled-tailwind.css && wc -c compiled-tailwind.css && for c in bg-violet-600 bg-sky-600 bg-emerald-600; do printf "%s in compiled CSS: " $c; grep -c "\.$c" compiled-tailwind.css; done; exit 0
+10636 compiled-tailwind.css
+bg-violet-600 in compiled CSS: 1
+bg-sky-600 in compiled CSS: 1
+bg-emerald-600 in compiled CSS: 0
+[exit 0]
+
+$ npm run lint 2>&1 | sed 's/\x1b\[[0-9;]*m//g'; exit ${PIPESTATUS[0]}
+
+> react-receipt@0.0.0 lint
+> oxlint
+
+src/OrderContext.jsx:27:17: warning react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+[exit 0]
+
+$ rm -rf dist && echo "dist removed"
+dist removed
+[exit 0]
+
+# Extra checks for the video: count rules for each class in the compiled CSS (dist is gone, so compiled-tailwind.css is used).
+## react-receipt/
+
+$ grep -c "bg-sky-600" compiled-tailwind.css
+1
+[exit 0]
+
+$ grep -c "bg-emerald-600" compiled-tailwind.css
+0
+[exit 1]
