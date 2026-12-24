@@ -1,0 +1,195 @@
+# React #12 verify.log — 2026-12-11 10:10 UTC — Linux
+$ node -v
+v22.23.5
+[exit 0]
+
+$ npm -v
+10.9.9
+[exit 0]
+
+$ npm ls vite react react-dom react-router vitest --depth=0
+react-receipt@0.0.0 /home/you/pijuh
++-- react-dom@19.3.1
++-- react-router@8.5.3
++-- react@19.3.1
++-- vite@8.4.0
+`-- vitest@5.1.2
+
+[exit 0]
+
+$ npm test -- --run
+
+> react-receipt@0.0.0 test
+> vitest --run
+
+
+ RUN  v5.1.2 /home/you/pijuh
+
+
+ Test Files  4 passed (4)
+      Tests  9 passed (9)
+
+    Isolate  4 workers spawned · ~381ms startup each (spawn + environment, per file)
+             at least ~1.14s faster with isolate: false — reuses workers across files instead of one per file
+
+[exit 0]
+
+$ rm -rf dist && npm run build
+
+> react-receipt@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 110 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:  0.33 kB
+dist/assets/index-9uCyLJ3Z.css   10.47 kB │ gzip:  2.75 kB
+dist/assets/index-BOTf3td_.js   262.02 kB │ gzip: 83.30 kB
+
+✓ built in 151ms
+[exit 0]
+
+$ ls dist dist/assets
+dist:
+assets
+favicon.svg
+icons.svg
+index.html
+menu.json
+special.json
+
+dist/assets:
+index-9uCyLJ3Z.css
+index-BOTf3td_.js
+[exit 0]
+
+$ cat dist/index.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Order chai, mandazi and samosas at Seeker Cafe." />
+    <title>Seeker Cafe</title>
+    <script type="module" crossorigin src="/assets/index-BOTf3td_.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-9uCyLJ3Z.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+[exit 0]
+
+$ setsid npm run preview > /tmp/pv.log 2>&1 & sleep 3; cat /tmp/pv.log; curl -s -o /dev/null -w 'GET /menu/3 -> %{http_code}\n' localhost:4173/menu/3; kill -- -$!
+
+> react-receipt@0.0.0 preview
+> vite preview
+
+  ➜  Local:   http://localhost:4173/
+  ➜  Network: use --host to expose
+GET /menu/3 -> 200
+[exit 0]
+
+$ (timeout 4 node tools/static-host.js > /tmp/sh.log 2>&1 &); sleep 1; cat /tmp/sh.log; curl -s -i localhost:8080/menu/3 | grep -v '^Date'; echo; curl -s -o /dev/null -w 'GET /menu.json -> %{http_code}\n' localhost:8080/menu.json; sleep 4
+Static host on http://localhost:8080
+HTTP/1.1 404 Not Found
+Content-Type: text/plain
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+404: no file at /menu/3
+
+GET /menu.json -> 200
+[exit 0]
+
+$ (timeout 4 node tools/static-host.js --spa > /tmp/sh.log 2>&1 &); sleep 1; cat /tmp/sh.log; curl -s -i localhost:8080/menu/3 | head -2; curl -s -o /dev/null -w 'GET /logo.png -> %{http_code}\n' localhost:8080/logo.png; sleep 4
+Static host on http://localhost:8080 (SPA fallback on)
+HTTP/1.1 200 OK
+Content-Type: text/html
+GET /logo.png -> 404
+[exit 0]
+
+$ grep -n '"check"' package.json
+12:    "check": "vitest --run && vite build"
+[exit 0]
+
+$ sed -i 's/toBe(13)/toBe(14)/' src/money.test.js && npm run check; s=$?; ls dist 2>&1; exit $s
+
+> react-receipt@0.0.0 check
+> vitest --run && vite build
+
+
+ RUN  v5.1.2 /tmp/r12sol
+
+ ❯ src/money.test.js (4 tests | 1 failed) 7ms
+   ❯ tipFor (2)
+     × rounds to whole shillings 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/money.test.js > tipFor > rounds to whole shillings
+AssertionError: expected 13 to be 14 // Object.is equality
+
+- Expected
++ Received
+
+- 14
++ 13
+
+ ❯ src/money.test.js:21:29
+     19|
+     20|   it('rounds to whole shillings', () => {
+     21|     expect(tipFor(125, 10)).toBe(14);
+       |                             ^
+     22|   });
+     23| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 8 passed (9)
+
+    Isolate  4 workers spawned · ~388ms startup each (spawn + environment, per file)
+             at least ~1.16s faster with isolate: false — reuses workers across files instead of one per file
+
+ls: cannot access 'dist': No such file or directory
+[exit 1]
+
+$ sed -i 's/toBe(14)/toBe(13)/' src/money.test.js && npm run check && ls dist
+
+> react-receipt@0.0.0 check
+> vitest --run && vite build
+
+
+ RUN  v5.1.2 /tmp/r12sol
+
+
+ Test Files  4 passed (4)
+      Tests  9 passed (9)
+
+    Isolate  4 workers spawned · ~372ms startup each (spawn + environment, per file)
+             at least ~1.12s faster with isolate: false — reuses workers across files instead of one per file
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 110 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:  0.33 kB
+dist/assets/index-9uCyLJ3Z.css   10.47 kB │ gzip:  2.75 kB
+dist/assets/index-BOTf3td_.js   262.02 kB │ gzip: 83.30 kB
+
+✓ built in 170ms
+assets
+favicon.svg
+icons.svg
+index.html
+menu.json
+special.json
+[exit 0]
+

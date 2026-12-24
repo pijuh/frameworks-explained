@@ -33,7 +33,7 @@ Each lesson's code is added here the moment its video goes live on YouTube.
 | React #9 | Routing with React Router | Wed 23 Dec 2026, 21:00 | [watch](https://www.youtube.com/watch?v=vsfcqiapcbc) | [open](https://academy.pijuh.com/courses/react/episode/9) | [react/ep09-router](react/ep09-router/) |
 | React #10 | Styling with Tailwind | Thu 24 Dec 2026, 01:30 | [watch](https://www.youtube.com/watch?v=0cCE6Pxo3bM) | [open](https://academy.pijuh.com/courses/react/episode/10) | [react/ep10-tailwind](react/ep10-tailwind/) |
 | React #11 | Testing Basics with Vitest | Thu 24 Dec 2026, 10:00 | [watch](https://www.youtube.com/watch?v=tFJSDwqkdtc) | [open](https://academy.pijuh.com/courses/react/episode/11) | [react/ep11-testing-vitest](react/ep11-testing-vitest/) |
-| React #12 | Build and Deploy a Small App | Thu 24 Dec 2026, 13:30 | at 13:30 | [open](https://academy.pijuh.com/courses/react/episode/12) | added 24 Dec |
+| React #12 | Build and Deploy a Small App | Thu 24 Dec 2026, 13:30 | [watch](https://www.youtube.com/watch?v=2yv20zNUG8E) | [open](https://academy.pijuh.com/courses/react/episode/12) | [react/ep12-build-deploy](react/ep12-build-deploy/) |
 
 ## Your turn challenges
 
