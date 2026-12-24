@@ -1,0 +1,183 @@
+# verify.log — React #11: Testing basics with Vitest (frameworks-explained/ep13-react-testing-vitest)
+# Generated 2026-12-09 21:25 UTC in the Pijuh Academy build container (Linux x64). All output below is real.
+# Each '$ command' was run from the folder named in the '## folder' header above it.
+# node version: v22.23.5, npm 10.9.9
+
+# react-receipt = the app from React #10 (frameworks-explained/ep12-react-tailwind), copied, with the testing tools added in this lesson.
+
+# COLORS=false keeps Testing Library's DOM printout free of terminal colour codes.
+
+# Setup only (not shown): remove the test packages so the install below is the real first install.
+
+## react-receipt/
+
+$ npm uninstall vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom --no-audit --no-fund > /dev/null 2>&1; echo removed
+removed
+[exit 0]
+
+$ npm install -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom
+
+added 68 packages, and audited 122 packages in 4s
+
+25 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+[exit 0]
+
+# Step 1: money.js without rounding (steps/money-v1.js)
+$ npx vitest run src/money.test.js
+
+ RUN  v5.1.2 /home/learner/pijuh-academy-code/react/ep11-testing-vitest/react-receipt
+
+ ❯ src/money.test.js (4 tests | 1 failed) 8ms
+   ❯ tipFor (2)
+     × rounds to whole shillings 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/money.test.js > tipFor > rounds to whole shillings
+AssertionError: expected 12.5 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 12.5
+
+ ❯ src/money.test.js:21:29
+     19|
+     20|   it('rounds to whole shillings', () => {
+     21|     expect(tipFor(125, 10)).toBe(13);
+       |                             ^
+     22|   });
+     23| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:25:55
+   Duration  833ms (environment 74%, setup 22%, transform 1%, tests 1%, import 1%)
+[exit 1]
+
+# Step 2: the fix, Math.round (steps/money-fixed.js)
+$ cp ../steps/money-fixed.js src/money.js && echo fixed
+fixed
+[exit 0]
+
+$ npx vitest run src/money.test.js
+
+ RUN  v5.1.2 /home/learner/pijuh-academy-code/react/ep11-testing-vitest/react-receipt
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:25:57
+   Duration  827ms (environment 82%, setup 15%, transform 2%, tests 1%)
+[exit 0]
+
+$ npx vitest run src/LineItem.test.jsx src/Counter.test.jsx
+
+ RUN  v5.1.2 /home/learner/pijuh-academy-code/react/ep11-testing-vitest/react-receipt
+
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  00:25:58
+   Duration  1.36s (environment 65%, setup 21%, tests 9%, import 4%, transform 1%)
+
+    Isolate  2 workers spawned · ~466ms startup each (spawn + environment, per file)
+             at least ~466ms faster with isolate: false — reuses workers across files instead of one per file
+[exit 0]
+
+# Common mistake: user.click without await (mistakes/Counter.noawait.test.jsx copied in, run, then removed)
+$ cp ../mistakes/Counter.noawait.test.jsx src/ && npx vitest run src/Counter.noawait.test.jsx; s=$?; rm src/Counter.noawait.test.jsx; exit $s
+
+ RUN  v5.1.2 /home/learner/pijuh-academy-code/react/ep11-testing-vitest/react-receipt
+
+ ❯ src/Counter.noawait.test.jsx (1 test | 1 failed) 88ms
+   × counts customers (missing await) 87ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/Counter.noawait.test.jsx > counts customers (missing await)
+TestingLibraryElementError: Unable to find an element with the text: Customers served: 1. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <p>
+        Customers served: 
+        0
+      </p>
+      <button>
+        Serve a customer
+      </button>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Counter.noawait.test.jsx:12:17
+     10|   user.click(screen.getByRole('button', { name: 'Serve a customer' }));
+     11|
+     12|   expect(screen.getByText('Customers served: 1')).toBeInTheDocument();
+       |                 ^
+     13| });
+     14|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:26:00
+   Duration  930ms (environment 55%, setup 24%, tests 11%, import 9%, transform 1%)
+[exit 1]
+
+$ npm test -- --run
+
+> react-receipt@0.0.0 test
+> vitest --run
+
+
+ RUN  v5.1.2 /home/learner/pijuh-academy-code/react/ep11-testing-vitest/react-receipt
+
+
+ Test Files  4 passed (4)
+      Tests  9 passed (9)
+   Start at  00:26:01
+   Duration  2.85s (environment 67%, setup 21%, tests 8%, import 3%, worker 1%, transform 1%)
+
+    Isolate  4 workers spawned · ~498ms startup each (spawn + environment, per file)
+             at least ~1.50s faster with isolate: false — reuses workers across files instead of one per file
+[exit 0]
+
+$ npx vitest run --reporter=verbose
+
+ RUN  v5.1.2 /home/learner/pijuh-academy-code/react/ep11-testing-vitest/react-receipt
+
+ ✓ src/Receipt.test.jsx > starts with a 10 percent tip 60ms
+ ✓ src/Receipt.test.jsx > changes the tip when you pick 20 percent 107ms
+ ✓ src/Receipt.test.jsx > shows the empty message after Clear order 21ms
+ ✓ src/Counter.test.jsx > counts customers and says thank you 98ms
+ ✓ src/LineItem.test.jsx > shows the label and the amount 33ms
+ ✓ src/money.test.js > subtotalOf > adds up every item 2ms
+ ✓ src/money.test.js > subtotalOf > is 0 for an empty order 0ms
+ ✓ src/money.test.js > tipFor > works out 10 percent 8ms
+ ✓ src/money.test.js > tipFor > rounds to whole shillings 0ms
+
+ Test Files  4 passed (4)
+      Tests  9 passed (9)
+   Start at  00:26:05
+   Duration  3.99s (environment 62%, setup 22%, tests 10%, import 4%, transform 1%)
+
+Environment  jsdom was created 4 times · 2.11s total, 62% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+[exit 0]
